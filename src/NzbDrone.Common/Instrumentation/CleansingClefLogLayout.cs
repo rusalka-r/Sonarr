@@ -1,5 +1,6 @@
 using System.Text;
 using NLog;
+using NLog.Layouts;
 using NLog.Layouts.ClefJsonLayout;
 using NzbDrone.Common.EnvironmentInfo;
 
@@ -7,6 +8,12 @@ namespace NzbDrone.Common.Instrumentation;
 
 public class CleansingClefLogLayout : CompactJsonLayout
 {
+    public CleansingClefLogLayout()
+    {
+        // The logger name is in the standard console and file layouts, CompactJsonLayout does not include it
+        Attributes.Add(new JsonAttribute("SourceContext", "${logger}"));
+    }
+
     protected override void RenderFormattedMessage(LogEventInfo logEvent, StringBuilder target)
     {
         if (!RuntimeInfo.IsProduction)
